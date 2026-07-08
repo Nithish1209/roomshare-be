@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import rooms
+from app.routers import rooms, users
 
 app = FastAPI(
     title="RoomShare API",
@@ -9,6 +9,7 @@ app = FastAPI(
 )
 
 app.include_router(rooms.router)
+app.include_router(users.router)
 
 
 @app.get("/health")
